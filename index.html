@@ -351,6 +351,10 @@ html.hg-lock,html.hg-lock body{overflow:hidden!important}
 .hg #tab-vid .vact{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .hg #tab-vid .vdl{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--mute);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:7px 12px}
 .hg #tab-vid .vdl:hover{color:var(--yellow);border-color:var(--yellow)}
+.hg #tab-vid .vc.nuevo-card{position:relative}
+.hg #tab-vid .nuevo{position:absolute;top:12px;left:12px;z-index:2;background:var(--yellow);color:#000;font-weight:700;font-size:13px;letter-spacing:.04em;padding:7px 14px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.45);pointer-events:none}
+.hg #tab-vid .nuevo.parpadea{animation:parpadeo 1s steps(2,start) infinite}
+@keyframes parpadeo{to{visibility:hidden}}
 .hg #tab-vid .vdl:focus-visible{outline:2px solid var(--yellow);outline-offset:3px}
 </style>
 
@@ -537,6 +541,7 @@ html.hg-lock,html.hg-lock body{overflow:hidden!important}
     <h1>Carrera Hangar 2026, así se vivió</h1>
     <p class="lead">El after movie y la entrevista de la carrera del 22 de noviembre.</p>
     <div class="vg">
+      <article class="vc nuevo-card"><span class="nuevo">Recién agregado el sábado</span><video controls loop playsinline preload="none" poster="videos/video-03.jpg" src="videos/video-03.mp4"></video><div class="vb"><span class="vl">Video 03</span><div class="vact"><a class="vdl" href="videos/video-03.mp4" download="Carrera-Hangar-video-03.mp4" aria-label="Descargar video 03"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="13" height="13"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg> Descargar</a></div></div></article>
       <article class="vc"><video controls loop playsinline preload="none" poster="videos/after-movie.jpg" src="videos/after-movie.mp4"></video><div class="vb"><span class="vl">After movie</span><p class="vcap" id="vcap1">Esto pasó el 22 de noviembre en Hangar 🏃‍♂️🔥
 Hubo nervios antes de la salida 😬 Hubo risas en el camino 😂 Y hubo abrazos en la meta 🤗
 Cada quien corrió por algo distinto, pero todos llegamos juntos 💛
@@ -1358,7 +1363,8 @@ document.querySelectorAll('.hg .sg').forEach((b) => {
   tb.res.onclick=function(){show('res',1)};tb.vid.onclick=function(){show('vid',1)};
   if(location.hash==='#videos')show('vid');
   window.addEventListener('hashchange',function(){show(location.hash==='#videos'?'vid':'res')});
-  document.querySelectorAll('.vcopy').forEach(function(b){b.addEventListener('click',function(){var el=document.getElementById(b.dataset.vcap),tx=el.innerText;function ok(){b.textContent='Copiado';setTimeout(function(){b.textContent='Copiar caption'},1600)}function sel(){var r=document.createRange();r.selectNodeContents(el);var s=getSelection();s.removeAllRanges();s.addRange(r)}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(tx).then(ok,sel)}else sel()})});
+  if(new Date()<new Date('2026-12-02T00:00:00-06:00')){document.querySelectorAll('.nuevo').forEach(function(n){n.classList.add('parpadea')});}
+document.querySelectorAll('.vcopy').forEach(function(b){b.addEventListener('click',function(){var el=document.getElementById(b.dataset.vcap),tx=el.innerText;function ok(){b.textContent='Copiado';setTimeout(function(){b.textContent='Copiar caption'},1600)}function sel(){var r=document.createRange();r.selectNodeContents(el);var s=getSelection();s.removeAllRanges();s.addRange(r)}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(tx).then(ok,sel)}else sel()})});
 })();
 </script>
 
